@@ -1,0 +1,24 @@
+# Python 运行时文件
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# 虚拟环境 (如果你使用的是 venv 或 conda 导出目录)
+venv/
+.venv/
+env/
+
+# 环境变量与机密配置
+.env
+
+# 本地数据库与测试数据 (非常重要，不要把这些提交到 Git)
+data/
+*.pdf
+*.txt
+*.docx
+
+# IDE 配置文件
+.vscode/
+.idea/
+.DS_Store
