@@ -1,11 +1,13 @@
 import uvicorn
 from fastapi import FastAPI
-from app.api.v1 import document
+from app.api.v1 import document, chat
 
 app = FastAPI(title="Enterprise RAG System API", version="1.0")
 
 # 注册文档处理路由
 app.include_router(document.router, prefix="/api/v1/docs", tags=["Knowledge Base"])
+# 注册问答路由
+app.include_router(chat.router, prefix="/api/v1", tags=["Chat"])  # <-- 2. 注册路由
 
 
 @app.get("/health")
