@@ -1,20 +1,26 @@
-import uvicorn
 from fastapi import FastAPI
-from app.api.v1 import document, chat
+from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="Enterprise RAG System API", version="1.0")
+# 导入你的路由...
+from app.api.v1 import chat, document
 
-# 注册文档处理路由
-app.include_router(document.router, prefix="/api/v1/docs", tags=["Knowledge Base"])
-# 注册问答路由
-app.include_router(chat.router, prefix="/api/v1", tags=["Chat"])  # <-- 2. 注册路由
+app = FastAPI(title="企业级 RAG 智能体系统")
 
+# ====== 新增：配置跨域 CORS ======
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # 允许所有前端地址访问（生产环境可以换成具体的域名）
+    allow_credentials=True,
+    allow_methods=["*"],  # 允许 POST, GET, OPTIONS 等所有方法
+    allow_headers=["*"],  # 允许所有请求头
+)
+# =================================
 
-@app.get("/health")
-async def health_check():
-    return {"status": "ok", "message": "System is running!"}
-
+# 注册路由
+app.include_router(chat.router, prefix="/api/v1")
+app.include_router(document.router, prefix="/api/v1/docs")
 
 if __name__ == "__main__":
-    # 使用 uvicorn 启动，开启热更新
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    import uvicorn
+
+    uvicorn.run(app, host="0.0.0.0", port=8000)

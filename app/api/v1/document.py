@@ -2,24 +2,40 @@ import io
 import fitz  # PyMuPDF
 from docx import Document as DocxDocument
 from fastapi import APIRouter, UploadFile, File, HTTPException
+import os
+import pickle
+
 from app.utils.chunker import ParentChildChunker
 from app.db.bm25_store import BM25Store
 from app.db.chroma_client import VectorStore
 
 router = APIRouter()
 chunker = ParentChildChunker()
-
-# 实例化数据库客户端 (这应该放在 dependencies 中，为了 Day 1 直观演示先放在这里)
 bm25_store = BM25Store()
 vector_store = VectorStore()
 
-# 模拟一个简单的内存字典，用于存储父块 (Parent Chunks)
-# 生产环境中应存入 Redis、MongoDB 或关系型数据库
-parent_db = {}
+# === 新增：持久化父块存储逻辑 ===
+PARENT_DB_PATH = "data/parent_db.pkl"
+
+
+def load_parent_db() -> dict:
+    if os.path.exists(PARENT_DB_PATH):
+        with open(PARENT_DB_PATH, "rb") as f:
+            return pickle.load(f)
+    return {}
+
+
+def save_parent_db(db: dict):
+    os.makedirs(os.path.dirname(PARENT_DB_PATH), exist_ok=True)
+    with open(PARENT_DB_PATH, "wb") as f:
+        pickle.dump(db, f)
+
+
+# 启动时加载
+parent_db = load_parent_db()
 
 
 def extract_text_from_file(file_content: bytes, filename: str) -> str:
-    """支持多格式文档文本提取"""
     text = ""
     if filename.endswith(".txt"):
         text = file_content.decode("utf-8")
@@ -38,30 +54,24 @@ def extract_text_from_file(file_content: bytes, filename: str) -> str:
 
 @router.post("/upload")
 async def upload_document(file: UploadFile = File(...)):
-    """完整链路：解析 -> 切分 -> BM25入库 -> 向量化入库"""
     if not file.filename.endswith((".txt", ".pdf", ".docx")):
         raise HTTPException(status_code=400, detail="仅支持 txt, pdf, docx 文件")
 
     try:
         content = await file.read()
-
-        # 1. 提取文本 (包含 PDF/Word 支持)
         text = extract_text_from_file(content, file.filename)
 
-        # 2. 父子块切分
         chunks_data = chunker.process_document(text, source_name=file.filename)
         parents = chunks_data["parents"]
         children = chunks_data["children"]
 
-        # 3. 父块存储 (为了后续 RAG 组装 Prompt 时提取大上下文)
+        # 1. 存储父块并持久化到本地
         for parent in parents:
             parent_db[parent["chunk_id"]] = parent["content"]
+        save_parent_db(parent_db)  # <-- 核心：存入硬盘
 
-        # 4. 稀疏索引 (BM25) 入库，存入子块用于精确匹配
+        # 2. 子块入库
         bm25_store.add_documents(children)
-
-        # 5. 稠密索引 (Vector) 入库，调用 Embedding API
-        # 注意：如果你没有配置真实的 API KEY，这里执行会抛出 API 鉴权错误
         vector_store.add_documents(children)
 
         return {
@@ -69,6 +79,5 @@ async def upload_document(file: UploadFile = File(...)):
             "filename": file.filename,
             "message": f"处理完成。生成了 {len(parents)} 个父块, {len(children)} 个子块。已更新 BM25 与向量库。",
         }
-
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"处理失败: {str(e)}")

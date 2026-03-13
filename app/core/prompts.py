@@ -12,12 +12,11 @@ def build_rag_prompt(context_docs: list, query: str) -> tuple[str, str]:
     如果参考文档中包含了答案，请提取并结构化地输出；
     如果参考文档中没有充分的信息，请直接回答“抱歉，根据目前的知识库，我无法准确回答该问题”，绝不允许自己编造或联想任何信息。"""
 
-    # 2. Context Prompt (组装检索到的文档片段)
-    # 工业界理想状态是提取 parent_id 对应的父块，为了快速跑通 MVP，我们先直接拼接子块内容
+    # 2. Context Prompt (组装检索到的完整父块上下文)
     context_text = ""
     for i, doc in enumerate(context_docs):
         clean_content = doc.get("content", "").strip()
-        context_text += f"\n--- 文档片段 {i+1} ---\n{clean_content}\n"
+        context_text += f"\n--- 完整文档片段 {i+1} ---\n{clean_content}\n"
 
     # 3. Task Prompt (任务组装)
     user_prompt = f"""【参考文档】

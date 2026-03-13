@@ -21,4 +21,11 @@ data/
 # IDE 配置文件
 .vscode/
 .idea/
+# 前端
+ai-chat-frontend/node_modules/
+ai-chat-frontend/dist/
 .DS_Store
+
+chroma_db/
+*.db
+*.sqlite3

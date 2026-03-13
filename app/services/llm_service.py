@@ -7,9 +7,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # 默认使用 OpenAI 兼容格式。你可以随时将其替换为国内大厂（如硅基流动、阿里百炼、智谱等）的 API Key 和 Base URL
-LLM_API_KEY = os.getenv("DASHSCOPE_API_KEY")
-LLM_BASE_URL = os.getenv("DASHSCOPE_BASE_URL")
-MODEL_NAME = "glm-5"  # 或 qwen-turbo, deepseek-chat 等
+LLM_API_KEY = os.getenv("DASHSCOPE_API_KEY", "sk-your-test-key")
+LLM_BASE_URL = os.getenv("DASHSCOPE_BASE_URL", "https://api.openai.com/v1")
+MODEL_NAME = "qwen3.5-flash"  # 或 qwen-turbo, deepseek-chat 等
 
 
 class LLMService:

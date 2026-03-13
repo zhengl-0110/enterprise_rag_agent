@@ -9,8 +9,8 @@ class BM25Store:
     def __init__(self, save_path: str = "data/bm25_index.pkl"):
         self.save_path = save_path
         self.bm25 = None
-        self.corpus_metadata: List[Dict[str, Any]] = []
-        self.corpus_tokens: List[List[str]] = []
+        self.corpus_metadata: List[Dict[str, Any]] = []  # 文档切块
+        self.corpus_tokens: List[List[str]] = []  # 分词
 
         # 启动时尝试加载已有的索引
         self.load()
