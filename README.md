@@ -44,7 +44,7 @@
 
 ### 1. 环境准备
 ```bash
-git clone [https://github.com/yourusername/enterprise-rag-agent.git](https://github.com/yourusername/enterprise-rag-agent.git)
+git clone [https://github.com/zhengl-0110/enterprise_rag_agent.git](https://github.com/zhengl-0110/enterprise-rag-agent.git)
 cd enterprise-rag-agent
 # 推荐使用虚拟环境
 python -m venv venv
