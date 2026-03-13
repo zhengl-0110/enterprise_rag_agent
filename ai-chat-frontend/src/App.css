@@ -1,0 +1,220 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  background-color: #f3f4f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.chat-header {
+  background: #2563eb;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.chat-window {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.message-row {
+  display: flex;
+  width: 100%;
+}
+
+.message-row.user {
+  justify-content: flex-end;
+}
+
+.message-row.assistant {
+  justify-content: flex-start;
+}
+
+/* 💡 修复：加入了 text-align: left 强制左对齐，去除了继承的居中 */
+.message-bubble {
+  max-width: 75%;
+  padding: 15px 20px;
+  border-radius: 20px;
+  line-height: 1.6;
+  font-size: 15px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  text-align: left; 
+}
+
+.message-bubble.user {
+  background: #2563eb;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.message-bubble.assistant {
+  background: #f1f5f9;
+  color: #1e293b;
+  border-bottom-left-radius: 4px;
+}
+
+/* AI 思考时的状态指示器动画 */
+.status-indicator {
+  font-size: 0.9rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-style: italic;
+  margin-bottom: 5px;
+}
+
+.spinner {
+  animation: spin 2s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+.chat-input-area {
+  display: flex;
+  padding: 20px;
+  border-top: 1px solid #e2e8f0;
+  background: white;
+  gap: 15px;
+}
+
+input {
+  flex: 1;
+  padding: 15px 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 30px;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 0 30px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* ================= 溯源与耗时折叠框样式 ================= */
+.meta-details {
+  margin-top: 15px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px; /* 圆角小框子 */
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* 默认收起的点击条 */
+.meta-summary {
+  padding: 10px 15px;
+  font-size: 0.85rem;
+  color: #64748b;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 500;
+  outline: none;
+  transition: background 0.2s;
+}
+
+.meta-summary:hover {
+  background: #f1f5f9; /* 鼠标放上去有灰色的反馈 */
+}
+
+/* 展开后的内部内容区 */
+.meta-card {
+  padding: 15px;
+  border-top: 1px dashed #cbd5e1; /* 展开后有一条虚线隔开 */
+  font-size: 0.8rem;
+  color: #64748b;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #ffffff;
+}
+
+.source-list strong, .timing-list strong {
+  color: #475569;
+  margin-right: 5px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.timing-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.timing-list span {
+  background: #e2e8f0;
+  color: #475569;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: monospace; /* 时间数字用等宽字体，更显专业 */
+}
+
+/* ================= 溯源卡片高级片段样式 ================= */
+.source-items-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.source-item {
+  background: #f1f5f9;
+  border-left: 3px solid #2563eb; /* 左边加一条蓝色的竖线，显出引用的高级感 */
+  padding: 8px 12px;
+  border-radius: 0 4px 4px 0;
+}
+
+.source-name {
+  font-weight: bold;
+  color: #334155;
+  margin-bottom: 4px;
+}
+
+.source-snippet {
+  font-family: Georgia, serif; /* 使用衬线体让片段看起来像文章摘录 */
+  font-style: italic;
+  color: #64748b;
+  line-height: 1.4;
+}
