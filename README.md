@@ -40,6 +40,9 @@
 
 ---
 
+<img width="885" height="499" alt="image" src="https://github.com/user-attachments/assets/7b73e607-5110-47e0-8d82-842480a881bd" />
+
+
 ## 🚀 快速启动指南
 
 ### 1. 环境准备
