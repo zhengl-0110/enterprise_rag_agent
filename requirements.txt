@@ -1,0 +1,24 @@
+# --- Web 框架与服务器 ---
+fastapi==0.110.0
+uvicorn==0.27.1
+pydantic==2.6.3
+
+# --- 大模型 API 客户端 ---
+# 阿里云百炼全面兼容 OpenAI SDK，所以我们用这个
+openai==1.13.3 
+
+# --- 向量数据库与检索 ---
+chromadb==0.4.24
+jieba==0.42.1
+rank_bm25==0.2.2
+
+# --- 文档解析引擎 ---
+PyMuPDF==1.23.26      # 处理 PDF
+python-docx==1.1.0    # 处理 Word
+
+# --- Agent 外部工具 ---
+requests==2.31.0
+beautifulsoup4==4.12.3
+
+# --- 其他工具 ---
+python-dotenv==1.0.1
